@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QDD robot joint actuator (in progress) — Solomon Pius</title>
+<meta name="description" content="Work in progress: a 3D-printed quasi-direct-drive robot joint actuator with an 8:1 planetary gearbox, a brushless gimbal motor and FOC on an ESP32.">
+<meta property="og:title" content="QDD robot joint actuator (in progress) — Solomon Pius">
+<meta property="og:description" content="Work in progress: a 3D-printed quasi-direct-drive robot joint actuator with an 8:1 planetary gearbox and FOC control.">
+<meta property="og:image" content="assets/actuator-explode-poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a href="index.html" class="logo">Solomon Pius<span>.</span></a>
+    <ul>
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="index.html#skills">Skills</a></li>
+      <li><a class="cta" href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="page">
+  <div class="wrap crumbs"><a href="index.html#work">← All work</a><span class="mono">Project 07 / 07</span></div>
+  <div class="wrap">
+  <article class="project" id="actuator">
+    <header>
+      <div><span class="mono">Personal project · Solo · Nov 2026 – present</span><span class="wip-pill">In progress</span><h3>QDD robot joint actuator</h3></div>
+    </header>
+    <div class="meta">
+      <div><span class="mono">Role</span>Everything: mechanical design, CAD, electronics, firmware, build and test</div>
+      <div><span class="mono">Tools</span>Onshape, Bambu P1S (PETG), ESP32, SimpleFOC, PlatformIO, C++</div>
+      <div><span class="mono">Drivetrain</span>Gimbal BLDC → 8:1 printed planetary → output shaft on 608 bearings</div>
+    </div>
+    <div class="cols">
+      <div>
+        <h4>Goal</h4>
+        <p>Build a low-cost <b>quasi-direct-drive</b> joint actuator, the kind of backdrivable, impact-tolerant joint used in legged and humanoid robots, and grow it into a 3-DOF arm with a gripper. This page documents the build as it happens.</p>
+        <h4>Done so far</h4>
+        <ul>
+          <li>Designed a <b>single-stage 8:1 planetary gearbox</b> in Onshape: 12T sun, three 36T planets and an 84T internal ring (module 1, 25° pressure angle), with tooth counts chosen so three planets can sit at 120°.</li>
+          <li>Designed the output stage: a carrier shaft on two 608 bearings, planets on 623 bearings, and carrier bosses that load only the bearings' inner rings.</li>
+          <li>Built an animated assembly to verify the mesh and the 8:1 ratio through a full rotation, plus a <b>parametric motor housing</b> that updates once the motor's bolt pattern is measured.</li>
+          <li>Printed <b>tolerance coupons</b> to set real fits from my printer instead of guessing: the output hub's D-bore went from Ø8.1 (loose) to Ø7.9 / 3.15 mm flat (snug, zero play).</li>
+          <li>Wrote and compiled the bring-up firmware in three stages (open-loop spin, encoder test, closed-loop position control), ready to run when the parts arrive.</li>
+          <li>Designed a bench rig for load testing: a 250 mm test link, a table-clamp stand and a weight hanger.</li>
+        </ul>
+        <h4 style="margin-top:22px">Next</h4>
+        <ul>
+          <li>Bearing and fastener fit tests, then print and assemble v1.</li>
+          <li>Hardware bring-up, then measure backlash, holding torque vs. lever arm and step response.</li>
+        </ul>
+      </div>
+      <div class="results">
+        <div class="result"><b>8 : 1</b><span>single-stage planetary reduction</span></div>
+        <div class="result"><b>~1–1.5 N·m</b><span>estimated output torque; to be measured on the bench</span></div>
+        <div class="result"><b>3 / 3</b><span>firmware bring-up stages written and compiling</span></div>
+        <div class="result"><b>0 play</b><span>output hub fit after tuning with printed tolerance coupons</span></div>
+      </div>
+    </div>
+    <div class="demo">
+      <video style="background:#fff" src="assets/actuator-explode.mp4" poster="assets/actuator-explode-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <div class="demo-cap"><span class="mono cad">CAD · Onshape</span><h4>Exploded view of actuator v1</h4><p>From top: test link, output hub, front lid (holds the 608 bearings), carrier with output shaft, planets in the fixed ring, rear carrier plate, sun gear flange and motor housing.</p><div class="links"><a class="btn primary" href="https://github.com/SolomonPius/actuator-fw" target="_blank" rel="noopener">Code &amp; design notes on GitHub ↗</a></div></div>
+    </div>
+    <div class="gallery" style="--n:4">
+      <figure><img src="assets/actuator-gears.jpg" alt="Planetary gear set: sun, three planets and ring"><figcaption>12T sun, 3 × 36T planets, 84T ring</figcaption></figure>
+      <figure><img src="assets/actuator-stack.jpg" alt="Side view of the exploded actuator stack"><figcaption>Exploded stack, side view</figcaption></figure>
+      <figure><img src="assets/actuator-section-output.jpg" alt="Section through the output shaft and 608 bearings"><figcaption>Section: output shaft, 608 bearings, spacer and hub</figcaption></figure>
+      <figure><img src="assets/actuator-section-housing.jpg" alt="Section through the motor housing and sun flange"><figcaption>Section: sun flange and motor housing</figcaption></figure>
+    </div>
+  </article>
+  </div>
+  <div class="pager wrap">
+  <a class="prev" href="power.html"><span class="mono">← Previous</span><b>Power monitoring &amp; protection module</b></a>
+  <a class="next" href="hopcopter.html"><span class="mono">Next →</span><b>Hopcopter: hop-and-roll tensegrity locomotion</b></a>
+</div>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's build something<br><em>that moves.</em></h2>
+    <p>Want to talk robots, research or a project? Email or LinkedIn is the fastest way to reach me.</p>
+    <div class="links">
+      <a class="btn primary" href="mailto:solomon.pius@outlook.com">solomon.pius@outlook.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/solomon-pius/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="https://github.com/SolomonPius" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn" href="assets/Solomon_Pius_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+    </div>
+    <div class="fine"><span>© 2026 Solomon Pius · Toronto, ON</span><span>English · Français</span></div>
+  </div>
+</footer>
+<div class="lb" id="lb"><img alt=""><p></p></div>
+<script src="assets/site.js"></script>
+</body>
+</html>

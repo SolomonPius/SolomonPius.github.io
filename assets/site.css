@@ -189,3 +189,8 @@ footer .fine{margin-top:56px;font:12px var(--mono);color:#6d717a;display:flex;ju
 .card .more{margin-top:14px;font:500 13px var(--mono);color:var(--ink)}
 .card:hover .more{color:var(--accent)}
 @media (max-width:520px){.pager{grid-template-columns:1fr}.pager a.next{text-align:left}}
+
+/* work in progress */
+.vbadge.wip{left:auto;right:12px;background:var(--accent)}
+.wip-pill{display:inline-block;margin-left:10px;vertical-align:1px;font:500 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;background:var(--accent-soft);color:var(--accent);border:1px solid #ffd3c0;padding:6px 11px;border-radius:999px;white-space:nowrap}
+.demo-cap .mono.cad::before{background:#ff9a72;box-shadow:0 0 0 4px rgba(255,154,114,.2);animation:none}
